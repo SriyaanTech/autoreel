@@ -1,0 +1,27 @@
+{
+  "name": "autoreel-server",
+  "version": "2.0.0",
+  "description": "AutoReel Studio API \u2014 research, script, generate, edit (HyperFrames) and auto-publish (Buffer) videos",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node src/scripts/initDb.js",
+    "billing:plans": "node src/scripts/createPlans.js",
+    "secret": "node -e \"console.log(require('crypto').randomBytes(48).toString('hex'))\"",
+    "seed:demo": "node src/scripts/seedDemo.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "gsap": "^3.15.0",
+    "msedge-tts": "^2.1.0",
+    "mysql2": "^3.11.5"
+  }
+}
